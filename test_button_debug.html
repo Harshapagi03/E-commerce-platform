@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Debug Place Order Button</title>
+    <style>
+        body { font-family: Arial; margin: 20px; background: #f5f5f5; }
+        .debug-section { background: white; padding: 20px; margin: 20px 0; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        button { background: #D4AF37; color: #000; padding: 10px 20px; border: none; border-radius: 3px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #B8981F; }
+        #results { margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 3px; white-space: pre-wrap; font-family: monospace; font-size: 12px; max-height: 500px; overflow-y: auto; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+    </style>
+</head>
+<body>
+    <h1>Place Order Button Debug Tool</h1>
+    
+    <div class="debug-section">
+        <h2>1. Check Page State</h2>
+        <button onclick="checkPageState()">Check State</button>
+    </div>
+
+    <div class="debug-section">
+        <h2>2. Test Button Click</h2>
+        <button onclick="testButtonClick()">Simulate Button Click</button>
+    </div>
+
+    <div class="debug-section">
+        <h2>3. Mock Complete Order</h2>
+        <button onclick="mockCompleteOrder()">Test Order Placement</button>
+    </div>
+
+    <div class="debug-section">
+        <h2>4. Check localStorage</h2>
+        <button onclick="checkLocalStorage()">Check Session</button>
+    </div>
+
+    <div id="results"></div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:3001/api';
+        let results = [];
+
+        function log(msg, type = 'info') {
+            const prefix = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
+            results.push(`${prefix} ${msg}`);
+            document.getElementById('results').textContent = results.join('\n');
+        }
+
+        function checkPageState() {
+            results = [];
+            log('Checking page state...', 'info');
+
+            // Check if button exists
+            const btn = document.getElementById('checkoutActionBtn');
+            log(`Button exists on this page: ${btn ? 'YES' : 'NO'}`, btn ? 'success' : 'error');
+
+            if (btn) {
+                log(`Button is visible: ${btn.offsetParent !== null}`, btn.offsetParent !== null ? 'success' : 'error');
+                log(`Button text: "${btn.textContent || btn.innerText}"`);
+                log(`Button class: ${btn.className}`);
+                log(`Button disabled: ${btn.disabled}`, btn.disabled ? 'error' : 'success');
+            }
+
+            // Check window functions
+            log(`completeOrder function exists: ${typeof window.completeOrder === 'function' ? 'YES' : 'NO'}`, typeof window.completeOrder === 'function' ? 'success' : 'error');
+            log(`showToast function exists: ${typeof window.showToast === 'function' ? 'YES' : 'NO'}`, typeof window.showToast === 'function' ? 'success' : 'error');
+
+            // Check currentUser
+            log(`currentUser is available: ${typeof window.currentUser !== 'undefined' ? 'YES' : 'NO'}`, typeof window.currentUser !== 'undefined' ? 'success' : 'error');
+            if (typeof window.currentUser !== 'undefined') {
+                log(`currentUser value: ${JSON.stringify(window.currentUser)}`);
+            }
+
+            // Check cart
+            log(`cart is available: ${typeof window.cart !== 'undefined' ? 'YES' : 'NO'}`, typeof window.cart !== 'undefined' ? 'success' : 'error');
+            if (typeof window.cart !== 'undefined') {
+                log(`cart length: ${window.cart.length}`);
+            }
+        }
+
+        function testButtonClick() {
+            results = [];
+            log('Testing button click...', 'info');
+
+            const btn = document.getElementById('checkoutActionBtn');
+            if (!btn) {
+                log('Button not found on this page!', 'error');
+                return;
+            }
+
+            log('Button found, attempting to click...', 'success');
+            try {
+                btn.click();
+                log('Button click triggered successfully', 'success');
+            } catch (e) {
+                log(`Error clicking button: ${e.message}`, 'error');
+            }
+        }
+
+        async function mockCompleteOrder() {
+            results = [];
+            log('Testing mock order placement...', 'info');
+
+            // Check if we have a session
+            if (!window.currentUser) {
+                log('currentUser not loaded, loading from localStorage...', 'info');
+                const saved = localStorage.getItem('luxeCurrentUser');
+                if (saved) {
+                    try {
+                        window.currentUser = JSON.parse(saved);
+                        log(`Loaded user: ${window.currentUser.email}`, 'success');
+                    } catch (e) {
+                        log(`Error loading user from localStorage: ${e.message}`, 'error');
+                        return;
+                    }
+                } else {
+                    log('No user session in localStorage! Try registering first.', 'error');
+                    return;
+                }
+            }
+
+            if (!window.currentUser.verified) {
+                log(`❌ User not verified! verified=${window.currentUser.verified}`, 'error');
+                log('You must verify your email before placing an order', 'error');
+                return;
+            }
+
+            log(`User: ${window.currentUser.name} (${window.currentUser.email})`, 'success');
+            log(`Verified: ${window.currentUser.verified}`, 'success');
+
+            // Create test order
+            const testOrder = {
+                customerEmail: window.currentUser.email,
+                customerName: window.currentUser.name,
+                items: [
+                    { id: 1, name: 'Test Item', price: 99.99, quantity: 1 }
+                ],
+                total: 99.99,
+                shippingAddress: {
+                    name: 'Test User',
+                    address: '123 Test St',
+                    city: 'Test City',
+                    zipCode: '12345'
+                },
+                paymentMethod: 'card'
+            };
+
+            log('Sending test order to backend...', 'info');
+            try {
+                const response = await fetch(`${API_BASE_URL}/place-order`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(testOrder)
+                });
+
+                log(`Response status: ${response.status}`, response.ok ? 'success' : 'error');
+
+                const data = await response.json();
+
+                if (data.success) {
+                    log(`✅ Order placed! ID: ${data.order.orderId}`, 'success');
+                    log(`Tracking: ${data.order.trackingNumber}`, 'success');
+                } else {
+                    log(`Order error: ${data.error}`, 'error');
+                }
+            } catch (e) {
+                log(`Network error: ${e.message}`, 'error');
+            }
+        }
+
+        function checkLocalStorage() {
+            results = [];
+            log('Checking localStorage...', 'info');
+
+            const saved = localStorage.getItem('luxeCurrentUser');
+            if (saved) {
+                try {
+                    const user = JSON.parse(saved);
+                    log(`User session found: ${user.email}`, 'success');
+                    log(`Name: ${user.name}`);
+                    log(`Provider: ${user.provider}`);
+                    log(`Verified: ${user.verified}`, user.verified ? 'success' : 'error');
+                } catch (e) {
+                    log(`Error parsing session: ${e.message}`, 'error');
+                }
+            } else {
+                log('No user session in localStorage', 'error');
+                log('You need to register and log in first', 'info');
+            }
+        }
+
+        // Auto-check on load
+        window.addEventListener('load', () => {
+            log('Debug page loaded', 'success');
+            checkPageState();
+        });
+    </script>
+</body>
+</html>

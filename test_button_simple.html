@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Button Click Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .test-area { border: 2px solid #ddd; padding: 20px; margin: 20px 0; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+        .results { background: #f5f5f5; padding: 15px; margin-top: 20px; font-family: monospace; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>Button Click Event Test</h1>
+    
+    <div class="test-area">
+        <h2>Test 1: Simple Button Click</h2>
+        <button id="testButton1">Click Me</button>
+    </div>
+
+    <div class="test-area">
+        <h2>Test 2: Event Listener</h2>
+        <button id="testButton2">Click with Listener</button>
+    </div>
+
+    <div class="test-area">
+        <h2>Test 3: Checkout Button Simulation</h2>
+        <button id="checkoutActionBtn" onclick="">Place Order</button>
+    </div>
+
+    <div class="results" id="results">Test results will appear here...</div>
+
+    <script>
+        const log = (msg) => {
+            document.getElementById('results').textContent += msg + '\n';
+        };
+
+        log('Page loaded...\n');
+
+        // Test 1: Direct onclick
+        document.getElementById('testButton1').onclick = function() {
+            log('✅ Test 1: Simple onclick fired!');
+        };
+
+        // Test 2: Event listener
+        document.getElementById('testButton2').addEventListener('click', function() {
+            log('✅ Test 2: Event listener fired!');
+        });
+
+        // Test 3: Checkout button simulation
+        const checkoutBtn = document.getElementById('checkoutActionBtn');
+        if (checkoutBtn) {
+            log('✅ checkoutActionBtn found');
+            // Try both methods
+            checkoutBtn.addEventListener('click', function() {
+                log('✅ Test 3: checkoutActionBtn listener fired!');
+            });
+            checkoutBtn.onclick = function() {
+                log('✅ Test 3b: checkoutActionBtn direct onclick fired!');
+            };
+        } else {
+            log('❌ checkoutActionBtn NOT FOUND');
+        }
+
+        log('\n--- Ready to test ---');
+        log('Click each button above to test');
+    </script>
+</body>
+</html>

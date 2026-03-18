@@ -1,0 +1,234 @@
+{
+  "persistent@example.com": {
+    "name": "Test User",
+    "email": "persistent@example.com",
+    "password": "$2b$10$qKvgUJBh7717b6QfLuxCMOxC3ADYxBXUMkTlSB8HquwJmijQDHmtS",
+    "verified": false,
+    "verificationCode": "i6fh921qa80no2z7u95ko",
+    "createdAt": "2026-03-10T18:18:01.949Z"
+  },
+  "arpitakulkarni94@gmail.com": {
+    "name": "arpita kulkarni",
+    "email": "arpitakulkarni94@gmail.com",
+    "password": "$2b$10$3mm5CGnvjWmXbI0awxadKupSYeL8z4OFBDSA0dgi5bHnstMM5eXom",
+    "verified": false,
+    "verificationCode": "xnwuu38afk887psijn42zh",
+    "createdAt": "2026-03-11T11:29:14.364Z"
+  },
+  "arpitakulkarnii94@gmail.com": {
+    "name": "Arpita kulkarni",
+    "email": "arpitakulkarnii94@gmail.com",
+    "password": "$2b$10$AZAcOVgj4KJSTDCgcXRmZeJbdcnET6OQLIURoCtLMw74V7HB.EwEK",
+    "verified": false,
+    "verificationCode": "0jugdkz2e009n2agdr8ks3d",
+    "createdAt": "2026-03-11T11:30:53.418Z",
+    "orders": [
+      {
+        "customerEmail": "arpitakulkarnii94@gmail.com",
+        "customerName": "Arpita kulkarni",
+        "items": [
+          {
+            "id": 1,
+            "title": "Classic Leather Jacket",
+            "category": "fashion",
+            "price": 299.99,
+            "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=400&fit=crop",
+            "description": "Premium leather jacket with timeless design. Crafted from genuine leather with a luxurious feel.",
+            "badge": "New",
+            "rating": 4.5,
+            "reviews": 124,
+            "quantity": 2
+          }
+        ],
+        "total": 599.98,
+        "shippingAddress": {
+          "name": "Arpita kulkarni",
+          "address": "Ward no 6,near old market kamatagi road Guledagudd",
+          "city": "Guledagudd",
+          "zipCode": "587203"
+        },
+        "paymentMethod": "apple",
+        "orderId": "ORD-1773228692985-TSJKGH",
+        "trackingNumber": "TRK-Q3I4GK6U",
+        "createdAt": "2026-03-11T11:31:32.985Z"
+      },
+      {
+        "customerEmail": "arpitakulkarnii94@gmail.com",
+        "customerName": "Arpita kulkarni",
+        "items": [
+          {
+            "id": 1,
+            "title": "Classic Leather Jacket",
+            "category": "fashion",
+            "price": 299.99,
+            "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=400&fit=crop",
+            "description": "Premium leather jacket with timeless design. Crafted from genuine leather with a luxurious feel.",
+            "badge": "New",
+            "rating": 4.5,
+            "reviews": 124,
+            "quantity": 2
+          }
+        ],
+        "total": 599.98,
+        "shippingAddress": {
+          "name": "Arpita kulkarni",
+          "address": "Ward no 6,near old market kamatagi road Guledagudd",
+          "city": "Guledagudd",
+          "zipCode": "587203"
+        },
+        "paymentMethod": "apple",
+        "orderId": "ORD-1773228695623-WOS8FV",
+        "trackingNumber": "TRK-2BI8BC69",
+        "createdAt": "2026-03-11T11:31:35.623Z"
+      }
+    ]
+  },
+  "test@gmail.com": {
+    "name": "Test User",
+    "email": "test@gmail.com",
+    "password": "$2b$10$jixnoqhh6C2rKnwqX4Ta3uWZRijQzkoYOp8grQpyAGKC3cDdOqdPe",
+    "verified": false,
+    "verificationCode": "xfb0if65gf8no42xr3ipkn",
+    "createdAt": "2026-03-11T12:19:59.650Z",
+    "orders": [
+      {
+        "customerEmail": "test@gmail.com",
+        "customerName": "Test User",
+        "customerPhone": "1234567890",
+        "paymentMethod": "cash",
+        "items": [
+          {
+            "id": 1,
+            "title": "Classic Leather Jacket",
+            "category": "fashion",
+            "price": 299.99,
+            "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=400&fit=crop",
+            "description": "Premium leather jacket with timeless design. Crafted from genuine leather with a luxurious feel.",
+            "badge": "New",
+            "rating": 4.5,
+            "reviews": 124,
+            "quantity": 1
+          }
+        ],
+        "total": 299.99,
+        "shippingAddress": {
+          "name": "Test User",
+          "address": "123 Main St",
+          "city": "New York",
+          "zipCode": "10001"
+        },
+        "orderId": "ORD-1773231725847-SSXG0K",
+        "trackingNumber": "TRK-YURK8P69",
+        "createdAt": "2026-03-11T12:22:05.847Z"
+      }
+    ]
+  },
+  "kambleaishwarya045@gmail.com": {
+    "name": "aishwarya",
+    "email": "kambleaishwarya045@gmail.com",
+    "password": "$2b$10$XWSn0CVmHc8lkTOopERLC.e.paJ8NVkO0WdT.6Tjjm28zie5K1rZq",
+    "verified": false,
+    "verificationCode": "5fx71x44dl786bbqykuzm",
+    "createdAt": "2026-03-14T08:33:22.307Z"
+  },
+  "anjalishintre51@gmail.com": {
+    "name": "anjali s",
+    "email": "anjalishintre51@gmail.com",
+    "password": "$2b$10$Wa7vobYeq0Z74QRixwRoae6hGz1Ep5HgVzAcrIDOvJ34G8jluroAe",
+    "verified": false,
+    "verificationCode": "ktgtoj1wokk0o7vyc8q4v4s",
+    "createdAt": "2026-03-14T14:13:14.566Z",
+    "orders": [
+      {
+        "customerEmail": "anjalishintre51@gmail.com",
+        "customerName": "HARSHA PAGI",
+        "customerPhone": "+918431096159",
+        "paymentMethod": "cash",
+        "items": [
+          {
+            "id": 1,
+            "title": "Classic Leather Jacket",
+            "category": "fashion",
+            "price": 299.99,
+            "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=400&fit=crop",
+            "description": "Premium leather jacket with timeless design. Crafted from genuine leather with a luxurious feel.",
+            "badge": "New",
+            "rating": 4.5,
+            "reviews": 124,
+            "quantity": 1
+          }
+        ],
+        "total": 299.99,
+        "shippingAddress": {
+          "name": "HARSHA PAGI",
+          "address": "Ward no 6,near old market kamatagi road Guledagudd",
+          "city": "Guledagudd",
+          "zipCode": "587203"
+        },
+        "orderId": "ORD-1773497634482-P77XC5",
+        "trackingNumber": "TRK-ODUJE9YC",
+        "createdAt": "2026-03-14T14:13:54.482Z"
+      },
+      {
+        "customerEmail": "anjalishintre51@gmail.com",
+        "customerName": "anjali s",
+        "customerPhone": "+918431096159",
+        "paymentMethod": "cash",
+        "items": [
+          {
+            "id": 1,
+            "title": "Classic Leather Jacket",
+            "category": "fashion",
+            "price": 299.99,
+            "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=400&fit=crop",
+            "description": "Premium leather jacket with timeless design. Crafted from genuine leather with a luxurious feel.",
+            "badge": "New",
+            "rating": 4.5,
+            "reviews": 124,
+            "quantity": 1
+          }
+        ],
+        "total": 299.99,
+        "shippingAddress": {
+          "name": "anjali s",
+          "address": "Ward no 6,near old market kamatagi road Guledagudd",
+          "city": "Guledagudd",
+          "zipCode": "587203"
+        },
+        "orderId": "ORD-1773497973870-JNCVVR",
+        "trackingNumber": "TRK-YE8FIY6T",
+        "createdAt": "2026-03-14T14:19:33.870Z"
+      },
+      {
+        "customerEmail": "anjalishintre51@gmail.com",
+        "customerName": "anjali s",
+        "customerPhone": "+918431096159",
+        "paymentMethod": "apple",
+        "items": [
+          {
+            "id": 1,
+            "title": "Classic Leather Jacket",
+            "category": "fashion",
+            "price": 299.99,
+            "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=400&fit=crop",
+            "description": "Premium leather jacket with timeless design. Crafted from genuine leather with a luxurious feel.",
+            "badge": "New",
+            "rating": 4.5,
+            "reviews": 124,
+            "quantity": 1
+          }
+        ],
+        "total": 299.99,
+        "shippingAddress": {
+          "name": "anjali s",
+          "address": "Ward no 6,near old market kamatagi road Guledagudd",
+          "city": "Guledagudd",
+          "zipCode": "587203"
+        },
+        "orderId": "ORD-1773498189785-Z47NN2",
+        "trackingNumber": "TRK-OOBU806S",
+        "createdAt": "2026-03-14T14:23:09.785Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Step Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Checkout Step Navigation Test</h1>
+
+    <div class="test-section">
+        <h2>Test: Next Step Button Functionality</h2>
+        <p>Click the button below to test if the nextStep function works</p>
+        <button onclick="testNextStep()">Test nextStep(2)</button>
+        <div id="testResult"></div>
+    </div>
+
+    <div id="log"></div>
+
+    <script>
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `<div class="${type}">[${timestamp}] ${message}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function testNextStep() {
+            log('Testing nextStep function...', 'info');
+            try {
+                if (typeof nextStep === 'function') {
+                    log('✅ nextStep function exists', 'success');
+
+                    // Test calling nextStep(2)
+                    nextStep(2);
+                    document.getElementById('testResult').innerHTML = '<span class="success">✅ nextStep(2) called successfully</span>';
+                    log('✅ nextStep(2) executed without error', 'success');
+                } else {
+                    throw new Error('nextStep function not found');
+                }
+            } catch (error) {
+                document.getElementById('testResult').innerHTML = '<span class="error">❌ nextStep failed</span>';
+                log(`❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Test if functions are available when page loads
+        window.addEventListener('load', function() {
+            log('Page loaded, checking for functions...', 'info');
+            const functions = ['nextStep', 'validatePersonalDetails', 'validatePaymentMethod', 'showStep'];
+            functions.forEach(func => {
+                const exists = typeof window[func] === 'function';
+                log(`${func}: ${exists ? 'AVAILABLE' : 'MISSING'}`, exists ? 'success' : 'error');
+            });
+        });
+    </script>
+
+    <!-- Include the main index.html script -->
+    <script src="index.html" type="text/javascript"></script>
+</body>
+</html>

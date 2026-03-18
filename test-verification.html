@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        button { background: #D4AF37; color: black; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        input { padding: 8px; margin: 5px; width: 200px; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Email Verification Test</h1>
+
+    <div class="test-section">
+        <h2>1. Register a Test User</h2>
+        <input type="text" id="testName" placeholder="Name" value="Test User">
+        <input type="email" id="testEmail" placeholder="Email" value="test@example.com">
+        <input type="password" id="testPassword" placeholder="Password" value="password123">
+        <button onclick="registerTestUser()">Register</button>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Simulate Email Verification</h2>
+        <p>After registering, check the server logs for the verification code, then:</p>
+        <input type="text" id="verificationCode" placeholder="Verification Code">
+        <button onclick="testVerification()">Verify Email</button>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Test Login</h2>
+        <input type="email" id="loginEmail" placeholder="Email" value="test@example.com">
+        <input type="password" id="loginPassword" placeholder="Password" value="password123">
+        <button onclick="testLogin()">Login</button>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Debug Info</h2>
+        <button onclick="getDebugUsers()">View Registered Users</button>
+        <pre id="debugOutput"></pre>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:3001/api';
+
+        async function registerTestUser() {
+            const name = document.getElementById('testName').value;
+            const email = document.getElementById('testEmail').value;
+            const password = document.getElementById('testPassword').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                const data = await response.json();
+                alert(data.success ? 'Registration successful! Check server logs for verification code.' : data.error);
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function testVerification() {
+            const code = document.getElementById('verificationCode').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/verify-email`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code })
+                });
+
+                const data = await response.json();
+                alert(data.success ? 'Email verified successfully!' : data.error);
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function testLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+                alert(data.success ? 'Login successful!' : data.error);
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function getDebugUsers() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/debug/users`);
+                const data = await response.json();
+                document.getElementById('debugOutput').textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById('debugOutput').textContent = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

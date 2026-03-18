@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Debug Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .debug-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        input { padding: 8px; margin: 5px; width: 200px; }
+    </style>
+</head>
+<body>
+    <h1>Checkout Flow Debug Test</h1>
+
+    <div class="debug-section">
+        <h2>1. Check User Login Status</h2>
+        <button onclick="checkUserStatus()">Check User Status</button>
+        <div id="userStatus"></div>
+    </div>
+
+    <div class="debug-section">
+        <h2>2. Simulate Checkout Modal</h2>
+        <button onclick="simulateCheckoutModal()">Open Checkout Modal</button>
+        <div id="modalStatus"></div>
+    </div>
+
+    <div class="debug-section">
+        <h2>3. Test Personal Details Validation</h2>
+        <input type="text" id="testFirstName" placeholder="First Name" value="John">
+        <input type="text" id="testLastName" placeholder="Last Name" value="Doe">
+        <input type="email" id="testEmail" placeholder="Email" value="test@example.com">
+        <input type="tel" id="testPhone" placeholder="Phone" value="1234567890">
+        <textarea id="testAddress" placeholder="Address">123 Test Street</textarea>
+        <input type="text" id="testCity" placeholder="City" value="Test City">
+        <input type="text" id="testZipCode" placeholder="ZIP Code" value="12345">
+        <button onclick="testValidation()">Test Validation</button>
+        <div id="validationStatus"></div>
+    </div>
+
+    <div class="debug-section">
+        <h2>4. Test nextStep Function</h2>
+        <button onclick="testNextStep()">Test nextStep(2)</button>
+        <div id="nextStepStatus"></div>
+    </div>
+
+    <div id="console"></div>
+
+    <script>
+        function log(message, type = 'info') {
+            const consoleDiv = document.getElementById('console');
+            const timestamp = new Date().toLocaleTimeString();
+            consoleDiv.innerHTML += `<div class="${type}">[${timestamp}] ${message}</div>`;
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        }
+
+        function checkUserStatus() {
+            log('Checking user status...', 'info');
+            try {
+                const status = currentUser ? `Logged in as: ${currentUser.email}` : 'Not logged in';
+                document.getElementById('userStatus').innerHTML = `<span class="${currentUser ? 'success' : 'error'}">${status}</span>`;
+                log(status, currentUser ? 'success' : 'error');
+            } catch (error) {
+                document.getElementById('userStatus').innerHTML = '<span class="error">Error checking user status</span>';
+                log(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        function simulateCheckoutModal() {
+            log('Simulating checkout modal...', 'info');
+            try {
+                if (typeof openCheckoutModal === 'function') {
+                    openCheckoutModal();
+                    document.getElementById('modalStatus').innerHTML = '<span class="success">✅ Checkout modal opened</span>';
+                    log('Checkout modal opened successfully', 'success');
+                } else {
+                    throw new Error('openCheckoutModal function not found');
+                }
+            } catch (error) {
+                document.getElementById('modalStatus').innerHTML = '<span class="error">❌ Failed to open modal</span>';
+                log(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        function testValidation() {
+            log('Testing validation...', 'info');
+            try {
+                // Fill the actual form fields
+                document.getElementById('firstName').value = document.getElementById('testFirstName').value;
+                document.getElementById('lastName').value = document.getElementById('testLastName').value;
+                document.getElementById('email').value = document.getElementById('testEmail').value;
+                document.getElementById('phone').value = document.getElementById('testPhone').value;
+                document.getElementById('address').value = document.getElementById('testAddress').value;
+                document.getElementById('city').value = document.getElementById('testCity').value;
+                document.getElementById('zipCode').value = document.getElementById('testZipCode').value;
+
+                if (typeof validatePersonalDetails === 'function') {
+                    const result = validatePersonalDetails();
+                    document.getElementById('validationStatus').innerHTML = `<span class="${result ? 'success' : 'error'}">${result ? '✅ Validation passed' : '❌ Validation failed'}</span>`;
+                    log(`Validation result: ${result}`, result ? 'success' : 'error');
+                } else {
+                    throw new Error('validatePersonalDetails function not found');
+                }
+            } catch (error) {
+                document.getElementById('validationStatus').innerHTML = '<span class="error">❌ Validation test failed</span>';
+                log(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        function testNextStep() {
+            log('Testing nextStep function...', 'info');
+            try {
+                if (typeof nextStep === 'function') {
+                    nextStep(2);
+                    document.getElementById('nextStepStatus').innerHTML = '<span class="success">✅ nextStep(2) executed</span>';
+                    log('nextStep(2) executed successfully', 'success');
+                } else {
+                    throw new Error('nextStep function not found');
+                }
+            } catch (error) {
+                document.getElementById('nextStepStatus').innerHTML = '<span class="error">❌ nextStep test failed</span>';
+                log(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Auto-check functions on load
+        window.addEventListener('load', function() {
+            log('Page loaded, checking functions...', 'info');
+            const functions = ['nextStep', 'validatePersonalDetails', 'openCheckoutModal', 'currentUser'];
+            functions.forEach(func => {
+                const exists = (func === 'currentUser') ? (typeof window[func] !== 'undefined') : (typeof window[func] === 'function');
+                log(`${func}: ${exists ? 'AVAILABLE' : 'MISSING'}`, exists ? 'success' : 'error');
+            });
+        });
+    </script>
+
+    <!-- Include the main index.html script -->
+    <script src="index.html" type="text/javascript"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Flow Verification</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        .info { color: blue; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        input { padding: 8px; margin: 5px; width: 200px; }
+    </style>
+</head>
+<body>
+    <h1>✅ Checkout Flow Verification</h1>
+
+    <div class="section">
+        <h2>Step 1: Verify Functions Exist</h2>
+        <button onclick="verifyFunctions()">Check Functions</button>
+        <div id="functionsStatus"></div>
+    </div>
+
+    <div class="section">
+        <h2>Step 2: Test Payment Step Button</h2>
+        <button onclick="testPaymentButton()">Test Payment Button Functionality</button>
+        <div id="paymentButtonStatus"></div>
+    </div>
+
+    <div class="section">
+        <h2>Step 3: Test Review Step Button</h2>
+        <button onclick="testReviewButton()">Test Review Button Functionality</button>
+        <div id="reviewButtonStatus"></div>
+    </div>
+
+    <div class="section">
+        <h2>Step 4: Full Flow Test</h2>
+        <p>Fill in test data and click "Test Full Flow"</p>
+        <input type="text" id="fname" placeholder="First Name" value="John" />
+        <input type="text" id="lname" placeholder="Last Name" value="Doe" />
+        <input type="tel" id="phone" placeholder="Phone" value="1234567890" />
+        <textarea id="addr" placeholder="Address">123 Test St</textarea>
+        <input type="text" id="cityx" placeholder="City" value="Test City" />
+        <input type="text" id="zip" placeholder="ZIP" value="12345" />
+        <button onclick="testFullFlow()">Test Full Checkout Flow</button>
+        <div id="flowStatus"></div>
+    </div>
+
+    <div id="logs" style="margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 5px; max-height: 300px; overflow-y: auto; white-space: pre-wrap; font-family: monospace; font-size: 12px;"></div>
+
+    <script>
+        function log(msg, type = 'info') {
+            const logsDiv = document.getElementById('logs');
+            const timestamp = new Date().toLocaleTimeString();
+            const color = type === 'success' ? 'green' : type === 'error' ? 'red' : 'blue';
+            logsDiv.innerHTML += `<div style="color: ${color};">[${timestamp}] ${msg}</div>`;
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+        }
+
+        function verifyFunctions() {
+            log('Verifying functions...', 'info');
+            const functions = [
+                'handleNextPaymentStep',
+                'handleNextReviewStep',
+                'nextStep',
+                'validatePersonalDetails',
+                'validatePaymentMethod',
+                'showStep'
+            ];
+            
+            let allExist = true;
+            functions.forEach(func => {
+                const exists = typeof window[func] === 'function';
+                log(`${func}: ${exists ? 'EXISTS ✓' : 'MISSING ✗'}`, exists ? 'success' : 'error');
+                if (!exists) allExist = false;
+            });
+            
+            document.getElementById('functionsStatus').innerHTML = allExist ? '<span class="success">✅ All functions exist</span>' : '<span class="error">❌ Some functions missing</span>';
+        }
+
+        function testPaymentButton() {
+            log('Testing Payment Button...', 'info');
+            try {
+                if (typeof handleNextPaymentStep === 'function') {
+                    log('Calling handleNextPaymentStep()...', 'info');
+                    handleNextPaymentStep();
+                    log('Payment button handler executed', 'success');
+                    document.getElementById('paymentButtonStatus').innerHTML = '<span class="success">✅ Payment button works</span>';
+                } else {
+                    throw new Error('handleNextPaymentStep not found');
+                }
+            } catch (error) {
+                log(`Error: ${error.message}`, 'error');
+                document.getElementById('paymentButtonStatus').innerHTML = '<span class="error">❌ Payment button failed</span>';
+            }
+        }
+
+        function testReviewButton() {
+            log('Testing Review Button...', 'info');
+            try {
+                if (typeof handleNextReviewStep === 'function') {
+                    log('Calling handleNextReviewStep()...', 'info');
+                    handleNextReviewStep();
+                    log('Review button handler executed', 'success');
+                    document.getElementById('reviewButtonStatus').innerHTML = '<span class="success">✅ Review button works</span>';
+                } else {
+                    throw new Error('handleNextReviewStep not found');
+                }
+            } catch (error) {
+                log(`Error: ${error.message}`, 'error');
+                document.getElementById('reviewButtonStatus').innerHTML = '<span class="error">❌ Review button failed</span>';
+            }
+        }
+
+        function testFullFlow() {
+            log('Starting full checkout flow test...', 'info');
+            try {
+                // Fill form fields
+                document.getElementById('firstName').value = document.getElementById('fname').value;
+                document.getElementById('lastName').value = document.getElementById('lname').value;
+                document.getElementById('phone').value = document.getElementById('phone').value;
+                document.getElementById('address').value = document.getElementById('addr').value;
+                document.getElementById('city').value = document.getElementById('cityx').value;
+                document.getElementById('zipCode').value = document.getElementById('zip').value;
+
+                log('Form fields filled', 'success');
+                log('Attempting to move to payment step...', 'info');
+                
+                // Call the button handler
+                if (typeof handleNextPaymentStep === 'function') {
+                    handleNextPaymentStep();
+                    log('Successfully moved to payment step', 'success');
+                    document.getElementById('flowStatus').innerHTML = '<span class="success">✅ Full flow test passed</span>';
+                } else {
+                    throw new Error('handleNextPaymentStep not found');
+                }
+            } catch (error) {
+                log(`Error in full flow: ${error.message}`, 'error');
+                document.getElementById('flowStatus').innerHTML = '<span class="error">❌ Full flow test failed</span>';
+            }
+        }
+
+        // Auto-verify on page load
+        window.addEventListener('load', function() {
+            log('Page loaded. Starting verification...', 'info');
+            verifyFunctions();
+        });
+    </script>
+
+    <!-- Load main index.html -->
+    <script src="index.html"></script>
+</body>
+</html>

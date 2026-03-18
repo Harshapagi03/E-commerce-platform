@@ -1,0 +1,90 @@
+[
+    {
+        "id": 1,
+        "title": "Classic Leather Jacket",
+        "category": "fashion",
+        "price": 299.99,
+        "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=400&fit=crop",
+        "description": "Premium leather jacket with timeless design. Crafted from genuine leather with a luxurious feel.",
+        "badge": "New",
+        "rating": 4.5,
+        "reviews": 124
+    },
+    {
+        "id": 2,
+        "title": "Designer Handbag",
+        "category": "accessories",
+        "price": 199.99,
+        "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&h=400&fit=crop",
+        "description": "Elegant handbag perfect for any occasion. Made with premium materials.",
+        "badge": "Sale",
+        "rating": 4.8,
+        "reviews": 89
+    },
+    {
+        "id": 3,
+        "title": "Wireless Headphones",
+        "category": "electronics",
+        "price": 149.99,
+        "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop",
+        "description": "Premium sound quality with noise cancellation. Perfect for music lovers.",
+        "badge": "Hot",
+        "rating": 4.6,
+        "reviews": 234
+    },
+    {
+        "id": 4,
+        "title": "Minimalist Watch",
+        "category": "accessories",
+        "price": 249.99,
+        "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop",
+        "description": "Sleek design with Swiss movement. Timeless elegance on your wrist.",
+        "badge": "Premium",
+        "rating": 4.9,
+        "reviews": 156
+    },
+    {
+        "id": 5,
+        "title": "Ceramic Vase Set",
+        "category": "home",
+        "price": 89.99,
+        "image": "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=400&h=400&fit=crop",
+        "description": "Handcrafted ceramic vases for modern homes. Beautiful decor pieces.",
+        "badge": "New",
+        "rating": 4.4,
+        "reviews": 45
+    },
+    {
+        "id": 6,
+        "title": "Smart Fitness Tracker",
+        "category": "electronics",
+        "price": 129.99,
+        "image": "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=400&h=400&fit=crop",
+        "description": "Track your fitness goals with style. Advanced health monitoring features.",
+        "badge": "Trending",
+        "rating": 4.7,
+        "reviews": 302
+    },
+    {
+        "id": 7,
+        "title": "Cashmere Scarf",
+        "category": "fashion",
+        "price": 79.99,
+        "image": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=400&h=400&fit=crop",
+        "description": "Luxurious cashmere blend scarf. Ultra-soft and warm.",
+        "badge": "Sale",
+        "rating": 4.3,
+        "reviews": 78
+    },
+    {
+        "id": 8,
+        "title": "Modern Table Lamp",
+        "category": "home",
+        "price": 119.99,
+        "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&h=400&fit=crop",
+        "description": "Contemporary lighting solution. Perfect for any room.",
+        "badge": "New",
+        "rating": 4.5,
+        "reviews": 112
+    }
+]
